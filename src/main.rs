@@ -494,8 +494,8 @@ fn initialize_lastfm(config: &serde_json::Value) {
             match lastfm::LastfmClient::get_instance() {
                 Ok(client) => {
                     if client.is_authenticated() {
-                        if let Some(username) = client.get_username() {
-                            info!("Last.fm connected as user: {}", username);
+                        if client.get_username().is_some() {
+                            info!("Last.fm connected (username redacted)");
                         } else {
                             // This case should ideally not happen if is_authenticated is true
                             warn!("Last.fm is authenticated but username is not available.");
